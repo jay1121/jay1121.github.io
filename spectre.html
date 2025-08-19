@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HAPPY BIDET ANGGEEE 💜💚</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="confetti"></canvas>
+    <div class="app" id="app">
+      <header>
+        <div class="brand">🎂 Happy Birthday <em id="herName">Angge</em>!</div>
+        <div class="progress" id="progress">
+          <div class="step" data-id="1">
+            <span class="dot"></span> Memory Match
+          </div>
+          <div class="step" data-id="2">
+            <span class="dot"></span> Popping Playtime
+          </div>
+          <div class="step" data-id="3"><span class="dot"></span> Spectre</div>
+        </div>
+      </header>
+
+      <!--1st Welcome -->
+      <section id="screen-welcome" class="screen active">
+        <div class="card">
+          <h1 class="title">Squid Game (legit)💜💚</h1>
+          <p class="subtitle">Can you beat the 3 games?😄</p>
+          <div class="row">
+            <button class="btn" id="startBtn">Start ➜</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game 1: Memory -->
+      <section id="screen-memory" class="screen">
+        <div class="memory-wrap">
+          <div class="card">
+            <h2 class="title">Game 1 — Memory Match 🧠</h2>
+            <p class="subtitle">Find all pairs within <b>1 minute</b>!</p>
+            <div class="row">
+              <div class="meter"><i id="memBar"></i></div>
+              <div
+                id="memTime"
+                style="font-weight: 900; min-width: 82px; text-align: right"
+              >
+                01:00
+              </div>
+            </div>
+            <div class="grid" id="memoryGrid" style="margin-top: 12px"></div>
+            <div class="row" style="margin-top: 12px">
+              <button class="btn ghost" id="memReset">↻ Retry</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="title" style="font-size: 20px">How it works</h3>
+            <p class="muted">
+              Flip two cards to match. Clear all pairs before time runs out!
+            </p>
+            <button class="btn success hidden" id="memNext">
+              ✓ Continue to Popping Playtime
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game 2: Poppinng Playtime -->
+      <section id="screen-balloons" class="screen">
+        <div class="card">
+          <h2 class="title">Game 2 — Popping Playtime! 🎈</h2>
+          <p class="subtitle">
+            Pop <b>10 balloons</b> in <b>15 seconds</b>. Default mode: HARD😉
+          </p>
+          <div class="row" style="margin-bottom: 8px">
+            <div class="meter"><i id="balBar"></i></div>
+            <div
+              id="balTime"
+              style="font-weight: 900; min-width: 82px; text-align: right"
+            >
+              00:15
+            </div>
+          </div>
+          <div
+            class="row"
+            style="margin-bottom: 12px; justify-content: space-between"
+          >
+            <div>💥 Popped: <b id="popCount">0</b> / 10</div>
+            <div class="row">
+              <button class="btn ghost" id="balStart">▶ Start</button>
+              <button class="btn ghost" id="balReset">↻ Reset</button>
+            </div>
+          </div>
+          <div
+            class="balloon-play"
+            id="playArea"
+            aria-label="Balloon Field"
+          ></div>
+          <div class="row" style="margin-top: 12px; justify-content: flex-end">
+            <button class="btn success hidden" id="balNext">
+              ✓ Continue to Ghost Game
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game 3: Spectre -->
+      <section id="screen-ghost" class="screen">
+        <div class="card">
+          <h2 class="title">Game 3 — Specter Rolbox👻</h2>
+          <p class="subtitle">
+            Use up to <b>4 tools</b> to reveal clues.Tip : Log each evidence in
+            the journal para di masayang. Guess the ghost!
+          </p>
+
+          <div class="tool-row" id="toolRow">
+            <button class="tool" data-tool="candle">🕯️ Candle</button>
+            <button class="tool" data-tool="thermo">🌡️ Thermometer</button>
+            <button class="tool" data-tool="spirit">📻 Spirit Box</button>
+            <button class="tool" data-tool="writing">✍️ Writing</button>
+            <button class="tool" data-tool="emf">📟 EMF</button>
+            <span id="clueBadge" class="muted">0/3 clues</span>
+          </div>
+
+          <div class="log" id="ghostLog" aria-live="polite">
+            <p class="muted">
+              Tip: Click a tool once to get a clue. Add matching evidence in the
+              journal. When ready, guess below.
+            </p>
+          </div>
+
+          <div class="journal" style="margin-top: 12px">
+            <div class="pane">
+              <h4>📓 Evidence Journal</h4>
+              <div class="evidence" id="evidenceList">
+                <!-- JS to -->
+              </div>
+            </div>
+            <div class="pane">
+              <h4>🔎 Possible Ghosts</h4>
+              <div class="ghost-list" id="possibleList"></div>
+            </div>
+          </div>
+
+          <h3 style="margin: 14px 0 8px">Your Guess</h3>
+          <div class="choices" id="ghostChoices"></div>
+          <div id="ghostResult" class="banner"></div>
+
+          <div class="row" style="margin-top: 12px; justify-content: flex-end">
+            <button class="btn success hidden" id="ghostNext">
+              ✓ Unlock the Envelope
+            </button>
+            <button class="btn ghost" id="ghostReset">↻ New Round</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- last -->
+      <section id="screen-final" class="screen">
+        <div class="card center">
+          <h2 class="title">Wow! Ang Bangis! Time for your letter 💌</h2>
+          <p class="subtitle">
+            Tap the envelope to open your super duper secured message.
+          </p>
+          <div
+            id="envelope"
+            class="envelope"
+            role="button"
+            aria-label="Open Letter"
+          >
+            <div class="env-body"></div>
+            <div class="env-flap"></div>
+            <div class="letter">
+              <div>
+                <h3 style="margin: 0 0 8px">
+                  For <span id="nameInLetter">You</span> 💖
+                </h3>
+                <p class="muted" style="margin: 0">Click to open and read…</p>
+              </div>
+            </div>
+          </div>
+          <div
+            id="letterText"
+            class="card hidden"
+            style="max-width: 680px; margin: 0 auto"
+          >
+            <h3 style="margin: 0 0 10px">
+              Happy Birthday, <span id="nameInBody">Angge!</span>! 🎂
+            </h3>
+            <p class="muted" style="line-height: 1.6">
+              Happy Birthday My one and only precious and beautiful Angge!!!
+              Thank you for being the brightest part of my every day :>. I made
+              this kase sineryoso ko yung sinabi mo na gawan kita ng
+              website(joke) so ito na yun. Kung narealize mo eh ginawa ko ito
+              based dito (memory match which is yung sa 2-4player game sa phone
+              mo hehe eh dun tayo nagkakatalunan yet i always win jk, popping
+              playtime i tried making it like arsenal but this was the closest
+              as i can do ToT, and lastly spectre cuz i know you loved this one
+              hehe.) and syempre this is also my way of showing my love to you
+              because you deserve joy, surprises, and all my love today and
+              always. 💜💚
+            </p>
+            <p class="muted">
+              — With all my heart <br />
+              b.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
